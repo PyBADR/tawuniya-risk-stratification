@@ -1,0 +1,157 @@
+# Tawuniya Risk Stratification - Git Ignore
+# Generated: 2026-02-03
+
+# ===========================================
+# PYTHON
+# ===========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+.env.local
+
+# ===========================================
+# DATA & MODELS (CRITICAL - DO NOT COMMIT)
+# ===========================================
+data/raw/*
+data/processed/*
+data/external/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+models/*
+!models/.gitkeep
+
+# ===========================================
+# ENVIRONMENT & SECRETS
+# ===========================================
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+credentials/
+
+# ===========================================
+# IDE & EDITORS
+# ===========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ===========================================
+# JUPYTER NOTEBOOKS
+# ===========================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ===========================================
+# TESTING & COVERAGE
+# ===========================================
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pytest_cache/
+.hypothesis/
+coverage.xml
+*.cover
+
+# ===========================================
+# DOCUMENTATION
+# ===========================================
+site/
+.mkdocs/
+
+# ===========================================
+# DOCKER
+# ===========================================
+*.log
+docker-compose.override.yml
+
+# ===========================================
+# OS SPECIFIC
+# ===========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ===========================================
+# OUTPUTS
+# ===========================================
+outputs/figures/*
+outputs/reports/*
+outputs/metrics/*
+!outputs/figures/.gitkeep
+!outputs/reports/.gitkeep
+!outputs/metrics/.gitkeep
+
+# ===========================================
+# MLFLOW
+# ===========================================
+mlruns/
+mlflow.db
+
+# ===========================================
+# MISC
+# ===========================================
+*.bak
+*.tmp
+*.temp
+*.cache
+.cache/
+*.pid
+*.seed
+*.pid.lock
+
+# Large files
+*.csv
+*.parquet
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.onnx
+*.pt
+*.pth
+
+# Except specific tracked files
+!configs/*.yaml
+!configs/*.yml

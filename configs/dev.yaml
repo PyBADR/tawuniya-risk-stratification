@@ -1,0 +1,56 @@
+# Development Configuration
+# Tawuniya Risk Stratification
+
+app:
+  name: tawuniya-risk-stratification
+  env: development
+  debug: true
+  log_level: DEBUG
+
+database:
+  postgres:
+    host: localhost
+    port: 5432
+    user: postgres
+    password: password
+    database: tawuniya_risk
+    pool_size: 5
+    max_overflow: 10
+  
+  mongodb:
+    host: localhost
+    port: 27017
+    user: admin
+    password: password
+    database: tawuniya_audit
+
+ollama:
+  host: localhost
+  port: 11434
+  model: llama2
+  timeout: 120
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 1
+  reload: true
+  rate_limit:
+    requests: 100
+    window: 60
+
+data_generation:
+  n_patients: 100000
+  n_claims_multiplier: 15
+  random_seed: 42
+
+model:
+  type: xgboost
+  path: models/xgboost_model_latest.pkl
+  scaler_path: models/scaler_latest.pkl
+  feature_names_path: models/feature_names_latest.pkl
+
+logging:
+  level: DEBUG
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/dev.log

@@ -1,0 +1,58 @@
+# Production Configuration
+# Tawuniya Risk Stratification
+
+app:
+  name: tawuniya-risk-stratification
+  env: production
+  debug: false
+  log_level: INFO
+
+database:
+  postgres:
+    host: ${POSTGRES_HOST}
+    port: ${POSTGRES_PORT}
+    user: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    database: ${POSTGRES_DB}
+    pool_size: 20
+    max_overflow: 30
+  
+  mongodb:
+    host: ${MONGO_HOST}
+    port: ${MONGO_PORT}
+    user: ${MONGO_USER}
+    password: ${MONGO_PASSWORD}
+    database: ${MONGO_DB}
+
+ollama:
+  host: ${OLLAMA_HOST}
+  port: ${OLLAMA_PORT}
+  model: ${OLLAMA_MODEL}
+  timeout: 300
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 4
+  reload: false
+  rate_limit:
+    requests: 1000
+    window: 60
+
+model:
+  type: xgboost
+  path: models/xgboost_model_latest.pkl
+  scaler_path: models/scaler_latest.pkl
+  feature_names_path: models/feature_names_latest.pkl
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: /var/log/tawuniya/app.log
+
+security:
+  cors_origins:
+    - https://tawuniya.com
+    - https://api.tawuniya.com
+  api_key_required: true
+  jwt_enabled: true

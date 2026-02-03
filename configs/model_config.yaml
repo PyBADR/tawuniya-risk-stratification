@@ -1,0 +1,144 @@
+# Model Configuration
+# Tawuniya Risk Stratification - XGBoost Hyperparameters
+
+model:
+  name: xgboost_risk_classifier
+  version: "1.0.0"
+  type: XGBClassifier
+
+data:
+  train_test_split:
+    test_size: 0.30
+    random_state: 42
+    stratify: true
+  
+  validation_split:
+    val_size: 0.50  # Of the test portion
+    random_state: 42
+
+features:
+  # Feature groups to include
+  demographics: true
+  utilization: true
+  chronic_conditions: true
+  medications: true
+  labs: true
+  
+  # Scaling
+  scaler: StandardScaler
+  
+  # Missing value handling
+  fill_strategy: zero
+
+target:
+  name: high_risk
+  definition: top_10_percent_cost
+  threshold_percentile: 90
+
+hyperparameters:
+  # Base parameters
+  objective: binary:logistic
+  eval_metric: auc
+  random_state: 42
+  n_jobs: -1
+  
+  # Tree parameters
+  max_depth: 6
+  learning_rate: 0.1
+  n_estimators: 100
+  
+  # Regularization
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 1
+  gamma: 0.0
+  reg_alpha: 0.0
+  reg_lambda: 1.0
+  
+  # Class imbalance
+  scale_pos_weight: auto  # Will be computed from data
+
+training:
+  early_stopping_rounds: 10
+  verbose: true
+  
+  # Cross-validation
+  cv_folds: 5
+  cv_scoring: roc_auc
+
+hyperparameter_tuning:
+  enabled: false
+  method: optuna
+  n_trials: 50
+  timeout: 3600  # 1 hour
+  
+  search_space:
+    max_depth:
+      type: int
+      low: 3
+      high: 10
+    learning_rate:
+      type: float
+      low: 0.01
+      high: 0.3
+      log: true
+    n_estimators:
+      type: int
+      low: 50
+      high: 300
+    subsample:
+      type: float
+      low: 0.6
+      high: 1.0
+    colsample_bytree:
+      type: float
+      low: 0.6
+      high: 1.0
+    min_child_weight:
+      type: int
+      low: 1
+      high: 10
+    gamma:
+      type: float
+      low: 0.0
+      high: 1.0
+
+evaluation:
+  metrics:
+    - auc_roc
+    - auc_pr
+    - precision
+    - recall
+    - f1
+    - brier_score
+  
+  thresholds:
+    auc_roc_min: 0.80
+    precision_min: 0.60
+    recall_min: 0.70
+  
+  fairness:
+    enabled: true
+    sensitive_features:
+      - gender
+      - nationality
+      - age_group
+    metrics:
+      - demographic_parity
+      - equal_opportunity
+      - equalized_odds
+
+explainability:
+  shap:
+    enabled: true
+    n_background_samples: 100
+    plot_types:
+      - summary
+      - bar
+      - waterfall
+
+output:
+  model_dir: models/
+  reports_dir: outputs/reports/
+  figures_dir: outputs/figures/
+  metrics_dir: outputs/metrics/
